@@ -10,12 +10,6 @@
     MSBuildAllProjects, as that is done by the file that imports us.
   -->
 
-  <!-- Import the shared src .props file -->
-  <Import Project="$(MSBuildThisFileDirectory)..\shared-infrastructure\msbuild\props\SixLabors.Src.props" />
-
-  <!-- Import the solution .props file. -->
-  <Import Project="$(MSBuildThisFileDirectory)..\Directory.Build.props" />
-
   <!-- Compilation properties. -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

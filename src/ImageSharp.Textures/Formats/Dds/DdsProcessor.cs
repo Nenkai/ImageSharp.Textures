@@ -48,7 +48,7 @@ namespace SixLabors.ImageSharp.Textures.Formats.Dds
         /// <returns>The decoded mipmaps.</returns>
         public MipMap[] DecodeDds(Stream stream, int width, int height, int count)
         {
-            Guard.MustBeGreaterThan(count, 0, nameof(count));
+            ArgumentOutOfRangeException.ThrowIfLessThan(count, 0, nameof(count));
 
             return this.DdsHeader.PixelFormat.FourCC switch
             {

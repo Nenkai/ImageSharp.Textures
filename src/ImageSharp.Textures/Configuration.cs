@@ -95,7 +95,7 @@ namespace SixLabors.ImageSharp.Textures
             get => this.memoryAllocator;
             set
             {
-                Guard.NotNull(value, nameof(this.MemoryAllocator));
+                ArgumentNullException.ThrowIfNull(value, nameof(this.MemoryAllocator));
                 this.memoryAllocator = value;
             }
         }
@@ -125,7 +125,7 @@ namespace SixLabors.ImageSharp.Textures
         /// <param name="configuration">The configuration provider to call configure on.</param>
         public void Configure(IConfigurationModule configuration)
         {
-            Guard.NotNull(configuration, nameof(configuration));
+            ArgumentNullException.ThrowIfNull(configuration, nameof(configuration));
             configuration.Configure(this);
         }
 

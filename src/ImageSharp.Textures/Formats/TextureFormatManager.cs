@@ -77,9 +77,9 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <param name="format">The format to register as a known format.</param>
         public void AddImageFormat(ITextureFormat format)
         {
-            Guard.NotNull(format, nameof(format));
-            Guard.NotNull(format.MimeTypes, nameof(format.MimeTypes));
-            Guard.NotNull(format.FileExtensions, nameof(format.FileExtensions));
+            ArgumentNullException.ThrowIfNull(format, nameof(format));
+            ArgumentNullException.ThrowIfNull(format.MimeTypes, nameof(format.MimeTypes));
+            ArgumentNullException.ThrowIfNull(format.FileExtensions, nameof(format.FileExtensions));
 
             lock (HashLock)
             {
@@ -94,7 +94,7 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <returns>The <see cref="ITextureFormat"/> if found otherwise null</returns>
         public ITextureFormat? FindFormatByFileExtension(string extension)
         {
-            Guard.NotNullOrWhiteSpace(extension, nameof(extension));
+            ArgumentException.ThrowIfNullOrWhiteSpace(extension, nameof(extension));
 
             if (extension[0] == '.')
             {
@@ -118,8 +118,8 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <param name="encoder">The encoder to use,</param>
         public void SetEncoder(ITextureFormat imageFormat, ITextureEncoder encoder)
         {
-            Guard.NotNull(imageFormat, nameof(imageFormat));
-            Guard.NotNull(encoder, nameof(encoder));
+            ArgumentNullException.ThrowIfNull(imageFormat, nameof(imageFormat));
+            ArgumentNullException.ThrowIfNull(encoder, nameof(encoder));
             this.AddImageFormat(imageFormat);
             this.mimeTypeEncoders.AddOrUpdate(imageFormat, encoder, (s, e) => encoder);
         }
@@ -131,8 +131,8 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <param name="decoder">The decoder to use,</param>
         public void SetDecoder(ITextureFormat imageFormat, ITextureDecoder decoder)
         {
-            Guard.NotNull(imageFormat, nameof(imageFormat));
-            Guard.NotNull(decoder, nameof(decoder));
+            ArgumentNullException.ThrowIfNull(imageFormat, nameof(imageFormat));
+            ArgumentNullException.ThrowIfNull(decoder, nameof(decoder));
             this.AddImageFormat(imageFormat);
             this.mimeTypeDecoders.AddOrUpdate(imageFormat, decoder, (s, e) => decoder);
         }
@@ -148,7 +148,7 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <param name="detector">The detector to add</param>
         public void AddImageFormatDetector(ITextureFormatDetector detector)
         {
-            Guard.NotNull(detector, nameof(detector));
+            ArgumentNullException.ThrowIfNull(detector, nameof(detector));
             this.imageFormatDetectors.Add(detector);
             this.SetMaxHeaderSize();
         }
@@ -160,7 +160,7 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <returns>The <see cref="ITextureDecoder"/> if found otherwise null</returns>
         public ITextureDecoder? FindDecoder(ITextureFormat format)
         {
-            Guard.NotNull(format, nameof(format));
+            ArgumentNullException.ThrowIfNull(format, nameof(format));
 
             return this.mimeTypeDecoders.TryGetValue(format, out ITextureDecoder? decoder)
                 ? decoder
@@ -174,7 +174,7 @@ namespace SixLabors.ImageSharp.Textures.Formats
         /// <returns>The <see cref="ITextureEncoder"/> if found otherwise null</returns>
         public ITextureEncoder? FindEncoder(ITextureFormat format)
         {
-            Guard.NotNull(format, nameof(format));
+            ArgumentNullException.ThrowIfNull(format, nameof(format));
 
             return this.mimeTypeEncoders.TryGetValue(format, out ITextureEncoder? encoder)
                 ? encoder

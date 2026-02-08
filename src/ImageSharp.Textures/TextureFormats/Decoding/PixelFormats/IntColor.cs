@@ -1,6 +1,8 @@
 // Copyright (c) Six Labors.
 // Licensed under the Six Labors Split License.
 
+using System;
+
 namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding.PixelFormats
 {
     internal class IntColor
@@ -70,7 +72,10 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding.PixelFormats
 
         private static ushort Int2F16Unsigned(int input)
         {
-            Guard.MustBeBetweenOrEqualTo(input, 0, Constants.F16MAX, nameof(input));
+            if (input < 0 || input > Constants.F16MAX)
+            {
+                throw new ArgumentOutOfRangeException("Int2F16Unsigned: input < 0 || input > Constants.F16MAX");
+            }
 
             ushort res = (ushort)input;
 

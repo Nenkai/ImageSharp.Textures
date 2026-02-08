@@ -513,7 +513,7 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding
         /// <returns>A bit at a given position.</returns>
         public static byte GetBit(byte[] currentBlock, ref uint uStartBit)
         {
-            Guard.MustBeLessThan<uint>(uStartBit, 128, nameof(uStartBit));
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual<uint>(uStartBit, 128, nameof(uStartBit));
 
             uint uIndex = uStartBit >> 3;
             byte ret = (byte)((currentBlock[uIndex] >> (int)(uStartBit - (uIndex << 3))) & 0x01);

@@ -9,9 +9,13 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding.PixelFormats
     {
         public static bool IsFixUpOffset(byte uPartitions, byte uShape, int uOffset)
         {
-            Guard.MustBeLessThan(uPartitions, (byte)3, nameof(uPartitions));
-            Guard.MustBeLessThan(uShape, (byte)64, nameof(uShape));
-            Guard.MustBeBetweenOrEqualTo(uOffset, 0, 15, nameof(uOffset));
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(uPartitions, (byte)3, nameof(uPartitions));
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(uShape, (byte)64, nameof(uShape));
+
+            if (uOffset < 0 || uOffset > 15)
+            {
+                throw new ArgumentOutOfRangeException("IsFixUpOffset: uOffset < 0 || uOffset > 15");
+            }
 
             for (byte p = 0; p <= uPartitions; p++)
             {

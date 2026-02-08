@@ -36,10 +36,11 @@ namespace SixLabors.ImageSharp.Textures.Formats.Ktx2
         /// <returns>The decoded mipmaps.</returns>
         public MipMap[] DecodeMipMaps(Stream stream, int width, int height, LevelIndex[] levelIndices)
         {
-            DebugGuard.MustBeGreaterThan(width, 0, nameof(width));
-            DebugGuard.MustBeGreaterThan(height, 0, nameof(height));
-            DebugGuard.MustBeGreaterThan(levelIndices.Length, 0, nameof(levelIndices.Length));
-
+#if DEBUG
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(width, 0, nameof(width));
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(height, 0, nameof(height));
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(levelIndices.Length, 0, nameof(levelIndices.Length));
+#endif
             var allMipMapBytes = ReadAllMipMapBytes(stream, levelIndices);
             using var memoryStream = new MemoryStream(allMipMapBytes);
 
@@ -173,9 +174,10 @@ namespace SixLabors.ImageSharp.Textures.Formats.Ktx2
         /// <exception cref="NotSupportedException">The pixel format is not supported</exception>
         public CubemapTexture DecodeCubeMap(Stream stream, int width, int height, LevelIndex[] levelIndices)
         {
-            DebugGuard.MustBeGreaterThan(width, 0, nameof(width));
-            DebugGuard.MustBeGreaterThan(height, 0, nameof(height));
-
+#if DEBUG
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(width, 0, nameof(width));
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(height, 0, nameof(height));
+#endif
             switch (this.KtxHeader.VkFormat)
             {
                 case VkFormat.VK_FORMAT_R8_UNORM:

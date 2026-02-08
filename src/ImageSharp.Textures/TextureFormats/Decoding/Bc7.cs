@@ -312,7 +312,7 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding
         /// <returns>A bit at a given position.</returns>
         public static byte GetBit(byte[] currentBlock, ref uint uStartBit)
         {
-            Guard.MustBeLessThan<uint>(uStartBit, 128, nameof(uStartBit));
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual<uint>(uStartBit, 128, nameof(uStartBit));
             uint uIndex = uStartBit >> 3;
             byte ret = (byte)((currentBlock[uIndex] >> (int)(uStartBit - (uIndex << 3))) & 0x01);
             uStartBit++;
@@ -356,7 +356,11 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static byte Unquantize(byte comp, uint uPrec)
         {
-            Guard.MustBeBetweenOrEqualTo<uint>(uPrec, 1, 8, nameof(uPrec));
+            if (uPrec < 1 || uPrec > 8)
+            {
+                throw new ArgumentOutOfRangeException("uPrec < 1 || uPrec > 8");
+            }
+
             comp = (byte)(comp << (int)(8u - uPrec));
             return (byte)(comp | (comp >> (int)uPrec));
         }

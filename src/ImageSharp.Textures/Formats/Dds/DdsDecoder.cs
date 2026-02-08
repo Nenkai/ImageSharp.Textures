@@ -1,6 +1,7 @@
 // Copyright (c) Six Labors.
 // Licensed under the Six Labors Split License.
 
+using System;
 using System.IO;
 
 namespace SixLabors.ImageSharp.Textures.Formats.Dds
@@ -13,7 +14,7 @@ namespace SixLabors.ImageSharp.Textures.Formats.Dds
         /// <inheritdoc/>
         public Texture DecodeTexture(Configuration configuration, Stream stream)
         {
-            Guard.NotNull(stream, nameof(stream));
+            ArgumentNullException.ThrowIfNull(stream, nameof(stream));
 
             return new DdsDecoderCore(configuration, this).DecodeTexture(stream);
         }
@@ -21,7 +22,7 @@ namespace SixLabors.ImageSharp.Textures.Formats.Dds
         /// <inheritdoc/>
         public ITextureInfo Identify(Configuration configuration, Stream stream)
         {
-            Guard.NotNull(stream, nameof(stream));
+            ArgumentNullException.ThrowIfNull(stream, nameof(stream));
 
             return new DdsDecoderCore(configuration, this).Identify(stream);
         }

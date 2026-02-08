@@ -67,7 +67,7 @@ namespace SixLabors.ImageSharp.Textures
         /// </returns>
         public static ITextureInfo? Identify(Configuration configuration, string filePath, out ITextureFormat? format)
         {
-            Guard.NotNull(configuration, nameof(configuration));
+            ArgumentNullException.ThrowIfNull(configuration, nameof(configuration));
             using (Stream file = configuration.FileSystem.OpenRead(filePath))
             {
                 return Identify(configuration, file, out format);

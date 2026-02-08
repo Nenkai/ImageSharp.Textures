@@ -106,7 +106,10 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding.PixelFormats
 
         public static void InterpolateRgb(LdrColorA c0, LdrColorA c1, int wc, int wcprec, LdrColorA outt)
         {
-            DebugGuard.MustBeBetweenOrEqualTo(wcprec, 2, 4, nameof(wcprec));
+            if (wcprec < 2 || wcprec > 4)
+            {
+                throw new ArgumentOutOfRangeException("InterpolateRgb: wcprec < 2 || wcprec > 4");
+            }
 
             int[] aWeights;
             switch (wcprec)
@@ -144,7 +147,10 @@ namespace SixLabors.ImageSharp.Textures.TextureFormats.Decoding.PixelFormats
 
         public static void InterpolateA(LdrColorA c0, LdrColorA c1, int wa, int waprec, LdrColorA outt)
         {
-            DebugGuard.MustBeBetweenOrEqualTo(waprec, 2, 4, nameof(waprec));
+            if (waprec < 2 || waprec > 4)
+            {
+                throw new ArgumentOutOfRangeException("waprec < 2 || waprec > 4");
+            }
 
             int[] aWeights;
             switch (waprec)

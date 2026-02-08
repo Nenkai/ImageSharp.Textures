@@ -104,7 +104,7 @@ namespace SixLabors.ImageSharp.Textures
         /// </returns>
         public static ITextureInfo? Identify(Configuration configuration, byte[] data, out ITextureFormat? format)
         {
-            Guard.NotNull(data, nameof(data));
+            ArgumentNullException.ThrowIfNull(data, nameof(data));
 
             using (var stream = new MemoryStream(data, 0, data.Length, false, true))
             {
